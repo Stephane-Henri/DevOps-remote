@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Hosts - Horse Racing Management{% endblock %}
+
+{% block content %}
+    <h2>Horse Hosts</h2>
+    
+    <div class="form-actions" style="margin-top: 20px; margin-bottom: 30px;">
+        <a href="{{ url_for('add_host') }}" class="btn">+ Add Host</a>
+    </div>
+    
+    {% if hosts %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Number of Horses</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for host in hosts %}
+                    <tr>
+                        <td>
+                            <strong>{{ host.name }}</strong>
+                        </td>
+                        <td>
+                            {{ host.horses|length }} horses
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">👤</div>
+            <p>No hosts available</p>
+            <p><a href="{{ url_for('add_host') }}" class="btn">Add a host</a></p>
+        </div>
+    {% endif %}
+{% endblock %}
